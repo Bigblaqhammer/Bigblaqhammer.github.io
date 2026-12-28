@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eromosele Odia portfolio</title>
+<meta name="claude:search" content="Portfolio of Eromosele (Sele) Odia, support and operations in Porto. Six working demo tools: capacity planner, queue health check, shift handoff note, quality cause tracker, rotation planner and incident priority check, plus work history and education.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+/* Layout: intro, then four tools stacked, each "problem / tool / method"; history at the end */
+:root{--bg:#f5f7fa;--panel:#ffffff;--fg:#14213a;--muted:#52607a;--line:#d3dbe8;--accent:#1d4f9c;--on-accent:#ffffff;
+--ok:#1b7a43;--warn:#8a5a00;--bad:#b3261e;
+--display:'Bricolage Grotesque',system-ui,sans-serif;--body:'Source Sans 3',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1626;--panel:#172136;--fg:#e8edf7;--muted:#a7b3ca;--line:#2c3a57;--accent:#8db4f5;--on-accent:#0f1626;--ok:#6fd39a;--warn:#f0bd5a;--bad:#ff9a92;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1626;--panel:#172136;--fg:#e8edf7;--muted:#a7b3ca;--line:#2c3a57;--accent:#8db4f5;--on-accent:#0f1626;--ok:#6fd39a;--warn:#f0bd5a;--bad:#ff9a92;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:17px/1.55 var(--body)}
+.wrap{max-width:860px;margin:auto;padding-block:32px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.1rem,8vw,3.4rem)}
+h2{font-size:1.6rem;margin-bottom:8px}
+h3{font-size:1.05rem;margin:18px 0 6px}
+p{max-width:65ch;margin:8px 0}
+a{color:var(--accent)}
+nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px}
+section{margin-top:44px;border-top:2px solid var(--fg);padding-top:18px}
+.muted{color:var(--muted)}
+.tool{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:16px;margin-top:14px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:.92rem;min-width:0;justify-content:flex-end}
+input,select,textarea{font:inherit;font-weight:400;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:3px;padding:8px;width:100%;min-width:0}
+textarea{font:13px/1.5 ui-monospace,Menlo,Consolas,monospace}
+button{font:600 1rem var(--body);background:var(--accent);color:var(--on-accent);border:0;border-radius:3px;padding:9px 16px;cursor:pointer;margin-top:10px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.figs{display:flex;flex-wrap:wrap;gap:14px 34px;margin-top:16px}
+.fig b{display:block;font:700 2rem var(--display);font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+td:last-child{min-width:12ch}td:nth-child(1){min-width:11ch}td:nth-child(4){white-space:nowrap}
+.ok{color:var(--ok);font-weight:600}.warn{color:var(--warn);font-weight:600}.bad{color:var(--bad);font-weight:600}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px dashed var(--line);padding:12px;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace}
+.bar{display:grid;grid-template-columns:minmax(90px,170px) 1fr auto;gap:10px;align-items:center;margin:6px 0;font-size:.95rem}
+.bar i{display:block;height:14px;background:var(--accent);border-radius:0 4px 4px 0}
+.err{color:var(--bad);font-weight:600}
+body{margin:0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header>
+  <h1>Eromosele “Sele” Odia</h1>
+  <p>Customer support and operations, based in Porto. I like work queues that stay healthy, handoffs that lose nothing and fixes that last.</p>
+  <p class="muted">Native English. Portuguese B2.</p>
+  <nav><a href="#capacity">Capacity plan</a><a href="#queues">Queue health</a><a href="#handoff">Shift handoff</a><a href="#quality">Quality causes</a><a href="#rotation">Rotation planner</a><a href="#incident">Incident priority</a><a href="#work">Work history</a></nav>
+  <p class="muted">The six tools below are personal demo projects. All data in them is made up and does not come from any employer. Change the numbers and see what happens.</p>
+</header>
+
+<section id="capacity">
+  <h2>Monthly capacity planner</h2>
+  <p>Problem: case volume changes and the team needs to know early if it has enough people.</p>
+  <div class="tool">
+    <div class="grid">
+      <label>Cases per month<input id="vol" type="number" min="0" value="12000"></label>
+      <label>Minutes per case<input id="aht" type="number" min="0" value="8"></label>
+      <label>Handled by automation (%)<input id="auto" type="number" min="0" max="100" value="25"></label>
+      <label>Handled by outsourcing partner (%)<input id="partner" type="number" min="0" max="100" value="40"></label>
+      <label>Paid hours per person<input id="hrs" type="number" min="1" value="160"></label>
+      <label>Time lost to leave and training (%)<input id="shrink" type="number" min="0" max="95" value="30"></label>
+      <label>Share of time on cases (%)<input id="occ" type="number" min="1" max="100" value="80"></label>
+      <label>In-house people today<input id="have" type="number" min="0" value="8"></label>
+      <label>Volume change (%)<input id="spike" type="number" min="-100" value="0"></label>
+    </div>
+    <div id="capOut" class="figs" aria-live="polite"></div>
+  </div>
+  <p class="muted">Method: work hours divided by the productive hours of one person. This is a simple monthly estimate. It is not for live phone queues, where arrival times matter.</p>
+  <p><strong>How I would use it:</strong> review it monthly with area leads, try a 20% volume rise, and agree in advance what work moves to the partner.</p>
+</section>
+
+<section id="queues">
+  <h2>Queue health check</h2>
+  <p>Problem: spot the queue that is slipping before the target is missed for the whole month.</p>
+  <div class="tool">
+    <label>Load a CSV file (same columns, no header row)<input id="file" type="file" accept=".csv,text/csv"></label>
+    <label style="margin-top:10px">Queue data (queue, open, new today, closed today, % on time, target %)
+      <textarea id="csv" rows="6">Spam reports,120,310,330,96,95
+Payment fraud,85,90,70,91,95
+Adult content review,240,150,155,92,90
+Appeals,160,60,45,78,90</textarea></label>
+    <p id="qErr" class="err" hidden></p>
+    <div class="scroll"><table><thead><tr><th>Queue</th><th>Status</th><th>Days of work</th><th>On time</th><th>Why</th></tr></thead><tbody id="qOut"></tbody></table></div>
+  </div>
+  <p class="muted">Rules: “Act” if on-time is 5 or more points under target. “Watch” if it is under target, new cases beat closed cases, or open work is over one day.</p>
+  <p><strong>How I would use it:</strong> run it at the start of each day, give every “Act” queue an owner and a time, and check again at midday.</p>
+</section>
+
+<section id="handoff">
+  <h2>Shift handoff note</h2>
+  <p>Problem: open work moving from Europe to the US loses its owner or its context.</p>
+  <div class="tool">
+    <div class="grid">
+      <label>Issue<input id="hTitle" value="Appeals backlog above target"></label>
+      <label>Priority<select id="hPri"><option>P1</option><option selected>P2</option><option>P3</option></select></label>
+      <label>Owner<input id="hOwner" value="US shift lead"></label>
+      <label>Next update due (Porto time)<input id="hDue" type="datetime-local" value="2027-01-11T18:00"></label>
+      <label>What happened<input id="hWhat" value="160 appeals open, 45 closed today"></label>
+      <label>Done so far<input id="hDone" value="Moved one reviewer to appeals"></label>
+      <label>Still open<input id="hOpen" value="Oldest cases not yet sorted"></label>
+      <label>Next step<input id="hNext" value="Clear oldest first, then report count"></label>
+    </div>
+    <pre id="note" aria-live="polite"></pre>
+    <button id="copyNote" type="button">Copy note</button> <span id="copied1" class="muted" role="status"></span>
+  </div>
+  <p class="muted">The due time converts to US Eastern and Pacific time, including clock changes.</p>
+  <p><strong>How I would use it:</strong> send one note per open issue before the US day starts, and ask the new owner to confirm.</p>
+</section>
+
+<section id="quality">
+  <h2>Quality cause tracker</h2>
+  <p>Problem: review errors get logged, but the few causes behind most of them are not fixed.</p>
+  <div class="tool">
+    <label>Error findings (cause, count)
+      <textarea id="causes" rows="6">Unclear policy wording,42
+Missing training,27
+Tool shows too little context,14
+Time pressure,9
+Other,8</textarea></label>
+    <p id="cErr" class="err" hidden></p>
+    <h3>Errors by cause</h3>
+    <div id="bars"></div>
+    <h3>Action plan for the top causes</h3>
+    <div class="scroll"><table><thead><tr><th>Cause</th><th>Share</th><th>Action due by</th></tr></thead><tbody id="plan"></tbody></table></div>
+  </div>
+  <p class="muted">Method: sort causes by count and take the ones that add up to 80% of errors. Each gets a date 90 days from today. “Other” is listed last and needs a closer look, not an action.</p>
+  <p><strong>How I would use it:</strong> give each top cause one owner, then compare error counts after 30, 60 and 90 days.</p>
+</section>
+
+<section id="rotation">
+  <h2>Rotation planner for hard content</h2>
+  <p>Problem: people reviewing upsetting content need breaks from it, shared fairly.</p>
+  <div class="tool">
+    <div class="grid">
+      <label>Team names, split by commas<input id="team" value="Ana, Bruno, Carla, Diogo, Eva, Filipe"></label>
+      <label>People on hard queue per block<input id="seats" type="number" min="1" max="20" value="2"></label>
+    </div>
+    <p id="rErr" class="err" hidden></p>
+    <div class="scroll"><table><thead><tr><th>Day</th><th>Block 1</th><th>Block 2</th><th>Block 3</th></tr></thead><tbody id="rota"></tbody></table></div>
+    <p id="load" class="muted"></p>
+  </div>
+  <p class="muted">Rule: at most one hard block per person per day, given to whoever has had the fewest. The limit is an example, not health guidance.</p>
+  <p><strong>How I would use it:</strong> share the draft with the team, listen to concerns, and adjust before it starts.</p>
+</section>
+
+<section id="incident">
+  <h2>Incident priority check</h2>
+  <p>Problem: in a fast incident, people disagree on how urgent it is.</p>
+  <div class="tool">
+    <div class="grid">
+      <label>Type of harm<select id="harm"><option value="1">Policy breach</option><option value="2" selected>Money loss or fraud</option><option value="3">Risk to a person’s safety</option></select></label>
+      <label>Accounts affected<input id="acc" type="number" min="0" value="40"></label>
+      <label>Still spreading?<select id="spread"><option value="1">Yes</option><option value="0">No</option></select></label>
+    </div>
+    <pre id="inc" aria-live="polite"></pre>
+  </div>
+  <p class="muted">Example rules made for this demo. A real team should use its own playbook.</p>
+  <p><strong>How I would use it:</strong> set the priority in the first few minutes, then raise or lower it as facts arrive.</p>
+</section>
+
+<section id="work">
+  <h2>Work history</h2>
+  <h3>Technical Support Engineer, Salt Mobile</h3><p class="muted">December 2025 to now, Porto. Escalated technical cases, service targets and shift handoffs.</p>
+  <h3>Technical Sales and Support Manager, Intuit</h3><p class="muted">2023 to 2025. Account queues, capacity planning and coaching.</p>
+  <h3>Customer Support and Operations Manager, Somick Rhema Diagnostics</h3><p class="muted">2021 to 2023. Daily operations, playbooks, coverage plans and team care.</p>
+  <h3>Customer Support and Operations Specialist, Aricon Concepts</h3><p class="muted">2018 to 2021. Daily queues, tracking sheets and step-by-step guides.</p>
+  <h2 style="margin-top:28px">Education and certificates</h2>
+  <p>MSc in Bioengineering, Universidade Católica Portuguesa<br>BSc in Biomedical Science, Ambrose Alli University<br>Project Management Professional (PMP), Exford Global Consult<br>Customer Service and Relationship Management (CSRM), Exford Global Consult</p>
+  <h2 style="margin-top:28px">Contact</h2>
+  <p><span id="mail">yungjay368@gmail.com</span></p>
+  <button id="copyMail" type="button">Copy email</button> <span id="copied2" class="muted" role="status"></span>
+</section>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const num = (id, lo, hi) => Math.min(hi, Math.max(lo, Number($(id).value) || 0));
+const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+function capacity(){
+  const vol = num('vol',0,1e9) * (1 + num('spike',-100,1000)/100);
+  const hours = vol * (1 - num('auto',0,100)/100) * num('aht',0,1e6) / 60;
+  const perPerson = num('hrs',1,400) * (1 - num('shrink',0,95)/100) * num('occ',1,100)/100;
+  const total = hours / perPerson;
+  const p = num('partner',0,100)/100;
+  const inHouse = Math.ceil(total * (1-p) - 1e-9), partner = Math.ceil(total * p - 1e-9);
+  const gap = inHouse - num('have',0,1e6);
+  const msg = gap > 0 ? ['bad', gap + ' short'] : gap < 0 ? ['ok', -gap + ' spare'] : ['ok', 'Just enough'];
+  $('capOut').innerHTML =
+    `<div class="fig"><b>${inHouse}</b>in-house people needed</div>
+     <div class="fig"><b>${partner}</b>partner people needed</div>
+     <div class="fig"><b class="${msg[0]}">${msg[1]}</b>against today’s team</div>`;
+}
+
+function queues(){
+  const rows = $('csv').value.split('\n').filter(l => l.trim());
+  const bad = [], out = [];
+  rows.forEach((line, i) => {
+    const c = line.split(',').map(x => x.trim());
+    const n = c.slice(1).map(Number);
+    if (c.length !== 6 || c.slice(1).some(x => x === '') || n.some(x => !isFinite(x) || x < 0)) { bad.push(i+1); return; }
+    const [open, inn, closed, onTime, target] = n;
+    const days = closed ? open/closed : (open ? Infinity : 0);
+    const why = [];
+    if (onTime < target) why.push('under target');
+    if (inn > closed) why.push('backlog growing');
+    if (days > 1) why.push('over 1 day of work');
+    const status = target - onTime >= 5 ? ['bad','Act',0] : why.length ? ['warn','Watch',1] : ['ok','On track',2];
+    out.push({name:c[0], status, days, onTime, target, why: why.join(', ') || 'none'});
+  });
+  out.sort((a,b) => a.status[2] - b.status[2]);
+  $('qOut').innerHTML = out.map(q => `<tr><td>${esc(q.name)}</td><td class="${q.status[0]}">${q.status[1]}</td>
+    <td>${isFinite(q.days) ? q.days.toFixed(1) : 'none closed'}</td><td>${q.onTime}% of ${q.target}%</td><td>${q.why}</td></tr>`).join('');
+  $('qErr').hidden = !bad.length;
+  $('qErr').textContent = 'Skipped line ' + bad.join(', ') + '. Each line needs a name and five numbers, split by commas.';
+}
+
+// Read the input as Porto wall-clock time, whatever time zone the viewer is in.
+function portoToDate(value){
+  const [y,mo,d,h,mi] = value.split(/\D/).map(Number);
+  const wall = Date.UTC(y, mo-1, d, h, mi);
+  const offset = t => {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Lisbon',hourCycle:'h23',
+      year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(t).map(x => [x.type, x.value]));
+    return Date.UTC(+p.year, p.month-1, +p.day, +p.hour, +p.minute) - t;
+  };
+  return new Date(wall - offset(wall - offset(wall)));
+}
+const inZone = (date, zone) => new Intl.DateTimeFormat('en-GB',{timeZone:zone,weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(date);
+
+function handoff(){
+  let due = 'not set';
+  if ($('hDue').value) {
+    const t = portoToDate($('hDue').value);
+    due = `Porto ${inZone(t,'Europe/Lisbon')}\n  US East ${inZone(t,'America/New_York')}\n  US West ${inZone(t,'America/Los_Angeles')}`;
+  }
+  $('note').textContent = `[${$('hPri').value}] ${$('hTitle').value}
+Owner: ${$('hOwner').value}
+What happened: ${$('hWhat').value}
+Done so far: ${$('hDone').value}
+Still open: ${$('hOpen').value}
+Next step: ${$('hNext').value}
+Next update due:
+  ${due}`;
+  $('copied1').textContent = '';
+}
+
+function quality(){
+  const bad = [], items = [];
+  $('causes').value.split('\n').filter(l => l.trim()).forEach((line, i) => {
+    const cut = line.lastIndexOf(',');
+    const name = line.slice(0, cut).trim(), raw = line.slice(cut+1).trim(), n = Number(raw);
+    if (cut < 1 || raw === '' || !(n >= 0) || !isFinite(n)) bad.push(i+1); else items.push({name, n});
+  });
+  const isOther = x => x.name.toLowerCase() === 'other';
+  items.sort((a,b) => isOther(a) - isOther(b) || b.n - a.n);
+  const total = items.reduce((s,x) => s + x.n, 0), max = Math.max(1, ...items.map(x => x.n));
+  $('bars').innerHTML = items.map(x => `<div class="bar" title="${x.n} of ${total} errors"><span>${esc(x.name)}</span><span><i style="width:${x.n/max*100}%"></i></span><span>${x.n}</span></div>`).join('');
+  const due = new Date(); due.setDate(due.getDate() + 90);
+  const dueText = due.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+  let sum = 0; const top = [];
+  for (const x of items) {
+    if (isOther(x) || !total || sum >= total*0.8) break;
+    sum += x.n; top.push(x);
+  }
+  $('plan').innerHTML = top.map(x => `<tr><td>${esc(x.name)}</td><td>${Math.round(x.n/total*100)}%</td><td>${dueText}</td></tr>`).join('');
+  $('cErr').hidden = !bad.length;
+  $('cErr').textContent = 'Skipped line ' + bad.join(', ') + '. Write each line as: cause, count.';
+}
+
+function rotation(){
+  const team = [...new Set($('team').value.split(',').map(x => x.trim()).filter(Boolean))];
+  const seats = Math.floor(num('seats',1,20)), blocks = 3, need = seats*blocks;
+  const short = team.length < need;
+  $('rErr').hidden = !short;
+  $('rErr').textContent = `You need at least ${need} different names for this rule. You have ${team.length}.`;
+  if (short) { $('rota').innerHTML = ''; $('load').textContent = ''; return; }
+  const count = team.map(() => 0);
+  const rows = ['Mon','Tue','Wed','Thu','Fri'].map((day,d) => {
+    const used = new Set();
+    const cells = Array.from({length:blocks}, () => {
+      const pick = team.map((_,i) => i).filter(i => !used.has(i)).sort((a,b) => count[a]-count[b] || (a-d*seats+team.length*99)%team.length - (b-d*seats+team.length*99)%team.length).slice(0,seats);
+      pick.forEach(i => { used.add(i); count[i]++; });
+      return `<td>${pick.map(i => esc(team[i])).join(', ')}</td>`;
+    });
+    return `<tr><td>${day}</td>${cells.join('')}</tr>`;
+  });
+  $('rota').innerHTML = rows.join('');
+  $('load').textContent = 'Hard blocks this week: ' + team.map((n,i) => `${n} ${count[i]}`).join(', ');
+}
+
+function incident(){
+  const harm = +$('harm').value, acc = num('acc',0,1e9), spread = +$('spread').value;
+  const score = harm + (acc >= 100 ? 2 : acc >= 10 ? 1 : 0) + spread;
+  const p = harm === 3 || score >= 5 ? 'P1' : score >= 3 ? 'P2' : 'P3';
+  const plan = {P1:['Contain now and name one lead','Every 30 minutes'],P2:['Assign an owner and limit the spread','Every 2 hours'],P3:['Add to the queue with a due date','Once a day']}[p];
+  $('inc').textContent = `Priority: ${p}\nFirst action: ${plan[0]}\nUpdates: ${plan[1]}`;
+}
+
+function copy(elId, statusId){
+  const el = $(elId);
+  const select = () => { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $(statusId).textContent = 'Selected. Copy it by hand.'; };
+  try { navigator.clipboard.writeText(el.textContent).then(() => $(statusId).textContent = 'Copied', select); } catch (e) { select(); }
+}
+
+document.addEventListener('input', () => { capacity(); queues(); handoff(); quality(); rotation(); incident(); });
+$('copyNote').onclick = () => copy('note','copied1');
+$('copyMail').onclick = () => copy('mail','copied2');
+capacity(); queues(); handoff(); quality(); rotation(); incident();
+$('file').onchange = e => { const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader(); r.onload = () => { $('csv').value = r.result; queues(); }; r.readAsText(f); };
+</script>
+</body>
+</html>
